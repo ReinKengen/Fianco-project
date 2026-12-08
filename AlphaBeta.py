@@ -7,7 +7,7 @@ import time
 
 
 class NegamaxAlphaBetaEngine:
-    def __init__(self, color, max_depth=10):
+    def __init__(self, color, max_depth):
         self.board = Board()
         self.color = color
         self.max_depth = max_depth

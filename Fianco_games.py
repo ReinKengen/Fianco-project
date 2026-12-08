@@ -7,9 +7,9 @@ from sys import exit
 from Board import Board
 
 
-def play_humanvsAI(AIcolor):
+def play_humanvsAI(AIcolor, max_depth=5):
     converter = ChessNotationConverter()
-    engine = NegamaxAlphaBetaEngine(AIcolor)
+    engine = NegamaxAlphaBetaEngine(AIcolor, max_depth)
     colors = cycle([["w", 0], ["b", 8]])
     print("The game starts here")
     while True:
@@ -55,20 +55,17 @@ def play_humanvsAI(AIcolor):
             break
 
 
-
-
-
-def play_AIvsAI(max_depth1,max_depth2):
+def play_AIvsAI(max_depth1, max_depth2):
     board = Board()
     converter = ChessNotationConverter()
-    engineW = NegamaxAlphaBetaEngine2("w",max_depth1)
-    engineB = NegamaxAlphaBetaEngine2('b',max_depth2)
-    colors = cycle([["w",0],["b",8]])
+    engineW = NegamaxAlphaBetaEngine2("w", max_depth1)
+    engineB = NegamaxAlphaBetaEngine2("b", max_depth2)
+    colors = cycle([["w", 0], ["b", 8]])
     print("The game starts here")
     while True:
         color = next(colors)
         print(f" it's {color[0]}s turn to move")
-        if color[0]=="w":
+        if color[0] == "w":
             engine = engineW
         else:
             engine = engineB
@@ -76,7 +73,9 @@ def play_AIvsAI(max_depth1,max_depth2):
         valid_moves = board.get_valid_moves(color[0])
         chess_valid_moves = []
         for i in range(len(valid_moves[0])):
-            chess_valid_moves.append(converter.move_to_chess_notation(valid_moves[0][i]))
+            chess_valid_moves.append(
+                converter.move_to_chess_notation(valid_moves[0][i])
+            )
         print("The following moves are valid: ", chess_valid_moves)
         if len(valid_moves[0]) == 1:
             move = valid_moves[0][0]
